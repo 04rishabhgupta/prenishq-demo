@@ -784,3 +784,23 @@
     linear-gradient(color-mix(in srgb, var(--beam) 10%, transparent), color-mix(in srgb, var(--beam) 10%, transparent));
   transition: --beam 0.8s ease;
 }
+
+/* ── Why PrenishQ cards ─────────────────────────────────────────────────── */
+.why-beam {
+  background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent) 70%, transparent);
+  opacity: 0.7;
+}
+.why-icon {
+  position: relative;
+  background:
+    radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 60%),
+    var(--bg);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line-strong));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 10px 30px -12px color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.why-card:hover .why-icon {
+  transform: translateY(-3px);
+}

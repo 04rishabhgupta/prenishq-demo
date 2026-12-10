@@ -85,27 +85,36 @@ export const funders: Funder[] = [
   { name: "BITS BioCyTiH Foundation", logo: "logo-bits-biocytih", w: 113, h: 174 },
 ];
 
-// Catalogue p.8, "Why choose our laser systems?"
+// Catalogue p.8, "Why choose our laser systems?", condensed to one line each of near-equal
+// length so the four cards balance. accent: a wavelength (nm) or "cyan".
 export const whyUs = [
   {
     title: "Fast delivery",
-    icon: "truck",
-    points: ["Short lead times", "Faster product availability"],
+    text: "Short lead times and faster availability, designed and built in India.",
+    tag: "Lead time",
+    icon: "stopwatch",
+    accent: 520,
   },
   {
     title: "Competitive pricing",
-    icon: "tag",
-    points: ["Cost-effective laser solutions", "Competitive pricing compared with imported systems"],
+    text: "Cost-effective laser systems, competitively priced against imported ones.",
+    tag: "Value",
+    icon: "scales",
+    accent: 785,
   },
   {
-    title: "High quality, customised",
-    icon: "badge",
-    points: ["High-performance and reliable laser systems", "Precision-engineered for demanding scientific applications"],
+    title: "Custom-built quality",
+    text: "Reliable, high-performance lasers, precision-engineered for your experiment.",
+    tag: "Precision",
+    icon: "crosshair",
+    accent: 405,
   },
   {
-    title: "Technical support",
-    icon: "headset",
-    points: ["Expert application support", "Assistance with system selection and integration", "Responsive post-sales technical support"],
+    title: "Expert support",
+    text: "Expert help with system selection, integration and post-sales support.",
+    tag: "Support",
+    icon: "support",
+    accent: "cyan",
   },
 ] as const;
 

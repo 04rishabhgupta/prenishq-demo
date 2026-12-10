@@ -19,31 +19,36 @@ const paths = {
     </>
   ),
   download: <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />,
-  truck: (
+  // Two-tone: the filled detail takes the wavelength accent (--accent) where one is set.
+  stopwatch: (
     <>
-      <path d="M3 6.5h11v9H3zM14 9.5h3.6L21 13v2.5h-7" />
-      <circle cx="7" cy="17.5" r="1.8" />
-      <circle cx="17" cy="17.5" r="1.8" />
+      <circle cx="13" cy="13.5" r="7" />
+      <path d="M11 3h4M13 3v3.5M18.6 7.6 20 6.2M13 13.5V9.6M2.5 10.5h3M1.5 14h3M2.5 17.5h3" />
+      <circle cx="13" cy="13.5" r="1.5" fill="var(--accent, currentColor)" stroke="none" />
     </>
   ),
-  tag: (
+  scales: (
     <>
-      <path d="M3.5 12.4V4.5a1 1 0 0 1 1-1h7.9l8.1 8.1a1.5 1.5 0 0 1 0 2.1l-6.9 6.9a1.5 1.5 0 0 1-2.1 0Z" />
-      <circle cx="8.5" cy="8.5" r="1.5" />
+      <path d="M12 5.5V20M8 20h8M4.5 7.5h15M4.5 7.5 2 14M4.5 7.5 7 14M19.5 7.5 17 14M19.5 7.5 22 14" />
+      <path d="M2 14a2.5 2.5 0 0 0 5 0ZM17 14a2.5 2.5 0 0 0 5 0Z" />
+      <path d="M2 14a2.5 2.5 0 0 0 5 0Z" fill="var(--accent, currentColor)" stroke="none" opacity="0.55" />
+      <circle cx="12" cy="4.3" r="1.5" fill="var(--accent, currentColor)" stroke="none" />
     </>
   ),
-  badge: (
+  crosshair: (
     <>
-      <circle cx="12" cy="9.5" r="6" />
-      <path d="m9.6 9.6 1.7 1.7 3.2-3.4M8.5 14.5 7 21l5-2.6 5 2.6-1.5-6.5" />
+      <circle cx="12" cy="12" r="7.5" />
+      <circle cx="12" cy="12" r="3.5" />
+      <path d="M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4" />
+      <circle cx="12" cy="12" r="1.3" fill="var(--accent, currentColor)" stroke="none" />
     </>
   ),
-  headset: (
+  support: (
     <>
-      <path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" />
-      <rect x="3.5" y="13" width="4" height="6" rx="1.5" />
-      <rect x="16.5" y="13" width="4" height="6" rx="1.5" />
-      <path d="M18.5 19c0 1.4-1.6 2-4 2h-1.5" />
+      <path d="M4.5 13.5V12a7.5 7.5 0 0 1 15 0v1.5M18.5 18.5v.4a2.6 2.6 0 0 1-2.6 2.6H14.2" />
+      <rect x="3.5" y="12.5" width="4" height="6" rx="2" />
+      <rect x="16.5" y="12.5" width="4" height="6" rx="2" />
+      <circle cx="12.6" cy="21.5" r="1.5" fill="var(--accent, currentColor)" stroke="none" />
     </>
   ),
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,

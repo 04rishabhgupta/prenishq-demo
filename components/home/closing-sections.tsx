@@ -4,6 +4,10 @@ import { Icon, type IconName } from "@/components/icons";
 import { BeamRain } from "@/components/motion/beam-rain";
 import { SplitReveal } from "@/components/motion/split-reveal";
 import { mission, whyUs } from "@/data/site";
+import { accentVars } from "@/lib/accent";
+
+const CYAN = { "--accent": "var(--cyan)", "--accent-text": "var(--cyan)" } as React.CSSProperties;
+const whyAccent = (a: (typeof whyUs)[number]["accent"]) => (a === "cyan" ? CYAN : accentVars(a));
 
 export function WhyPrenishQ() {
   return (
@@ -12,19 +16,28 @@ export function WhyPrenishQ() {
         <SectionHeading id="why-title" eyebrow="Why PrenishQ" title="Built in India, for the optical table." align="center" />
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {whyUs.map((w, i) => (
-            <li key={w.title} className="glow-card reveal flex flex-col p-4 sm:p-6" style={{ ["--i" as string]: i }}>
-              <span className="mb-4 grid size-9 place-items-center rounded-md border border-line-strong text-cyan sm:mb-6 sm:size-11">
-                <Icon name={w.icon as IconName} className="size-[18px] sm:size-[22px]" />
-              </span>
-              <h3 className="text-[0.95rem] font-medium leading-snug sm:text-lg sm:leading-[calc(1.75/1.125)]">{w.title}</h3>
-              <ul className="mt-2.5 space-y-1.5 text-[0.8rem] leading-snug text-fg-2 sm:mt-3 sm:space-y-2 sm:text-sm sm:leading-[calc(1.25/0.875)]">
-                {w.points.map((p) => (
-                  <li key={p} className="flex gap-2">
-                    <span className="mt-[0.45rem] size-1 shrink-0 rounded-full bg-cyan sm:mt-2" aria-hidden />
-                    {p}
-                  </li>
-                ))}
-              </ul>
+            <li
+              key={w.title}
+              className="why-card glow-card reveal group relative flex flex-col overflow-hidden p-4 sm:p-6 lg:p-7"
+              style={{ ...whyAccent(w.accent), ["--i" as string]: i }}
+            >
+              {/* Laser line along the top edge + soft glow behind the icon, in the card's wavelength */}
+              <span aria-hidden className="why-beam absolute inset-x-0 top-0 h-px" />
+              <span aria-hidden className="glow-spot pointer-events-none absolute -left-16 -top-16 size-56 opacity-40" />
+              <div className="relative flex items-start justify-between">
+                <span className="why-icon grid size-11 place-items-center rounded-xl sm:size-14">
+                  <Icon name={w.icon} className="size-6 text-fg sm:size-7" />
+                </span>
+                <span aria-hidden className="font-mono text-[11px] tracking-[0.14em] text-fg-2/60">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <h3 className="relative mt-5 min-h-[2lh] text-[0.98rem] font-medium leading-snug sm:mt-7 sm:min-h-0 sm:text-xl">{w.title}</h3>
+              <p className="relative mt-2 min-h-[5lh] text-[0.8rem] leading-relaxed text-fg-2 sm:mt-3 sm:min-h-0 sm:text-[0.95rem]">{w.text}</p>
+              <p className="relative mt-auto flex items-center gap-2 pt-5 font-mono text-[10px] uppercase tracking-[0.16em] sm:pt-7 sm:text-[11px]" style={{ color: "var(--accent-text)" }}>
+                <span aria-hidden className="h-px w-4 bg-current" />
+                {w.tag}
+              </p>
             </li>
           ))}
         </ul>
