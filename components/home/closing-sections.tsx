@@ -14,27 +14,29 @@ export function WhyPrenishQ() {
     <Section labelledBy="why-title" className="border-t border-line">
       <div className="container-x">
         <SectionHeading id="why-title" eyebrow="Why PrenishQ" title="Built in India, for the optical table." align="center" />
+        {/* Phones: each card spans three rows of the parent grid (subgrid), so icons, titles and
+            descriptions line up across a row without reserving space for lines that aren't there. */}
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {whyUs.map((w, i) => (
             <li
               key={w.title}
-              className="why-card glow-card reveal group relative flex flex-col overflow-hidden p-4 sm:p-6 lg:p-7"
+              className="why-card glow-card reveal group relative flex flex-col overflow-hidden p-3.5 max-sm:row-span-3 max-sm:grid max-sm:grid-rows-subgrid max-sm:gap-y-0 sm:p-6 lg:p-7"
               style={{ ...whyAccent(w.accent), ["--i" as string]: i }}
             >
               {/* Laser line along the top edge + soft glow behind the icon, in the card's wavelength */}
               <span aria-hidden className="why-beam absolute inset-x-0 top-0 h-px" />
               <span aria-hidden className="glow-spot pointer-events-none absolute -left-16 -top-16 size-56 opacity-40" />
               <div className="relative flex items-start justify-between">
-                <span className="why-icon grid size-11 place-items-center rounded-xl sm:size-14">
-                  <Icon name={w.icon} className="size-6 text-fg sm:size-7" />
+                <span className="why-icon grid size-9 place-items-center rounded-lg sm:size-14 sm:rounded-xl">
+                  <Icon name={w.icon} className="size-5 text-fg sm:size-7" />
                 </span>
                 <span aria-hidden className="font-mono text-[11px] tracking-[0.14em] text-fg-2/60">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
-              <h3 className="relative mt-5 min-h-[2lh] text-[0.98rem] font-medium leading-snug sm:mt-7 sm:min-h-0 sm:text-xl">{w.title}</h3>
-              <p className="relative mt-2 min-h-[5lh] text-[0.8rem] leading-relaxed text-fg-2 sm:mt-3 sm:min-h-0 sm:text-[0.95rem]">{w.text}</p>
-              <p className="relative mt-auto flex items-center gap-2 pt-5 font-mono text-[10px] uppercase tracking-[0.16em] sm:pt-7 sm:text-[11px]" style={{ color: "var(--accent-text)" }}>
+              <h3 className="relative mt-3 text-[0.95rem] font-medium leading-snug sm:mt-7 sm:text-xl">{w.title}</h3>
+              <p className="relative mt-1.5 text-[0.78rem] leading-[1.45] text-fg-2 sm:mt-3 sm:text-[0.95rem] sm:leading-relaxed">{w.text}</p>
+              <p className="relative mt-auto hidden items-center gap-2 pt-5 font-mono sm:flex text-[10px] uppercase tracking-[0.16em] sm:pt-7 sm:text-[11px]" style={{ color: "var(--accent-text)" }}>
                 <span aria-hidden className="h-px w-4 bg-current" />
                 {w.tag}
               </p>
